@@ -141,7 +141,7 @@ function ContactItem({
         <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-white/40">
           {label}
         </p>
-        <p className="mt-1 text-xs font-semibold leading-5 text-white/80">
+        <p className="mt-1 break-words text-xs font-semibold leading-5 text-white/80 [overflow-wrap:anywhere]">
           {value}
         </p>
       </div>

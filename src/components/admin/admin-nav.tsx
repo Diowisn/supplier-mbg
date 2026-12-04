@@ -23,7 +23,7 @@ export function AdminNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex gap-1.5 overflow-x-auto lg:flex-col lg:overflow-visible">
+    <nav aria-label="Menu admin" className="flex min-w-0 gap-1.5 overflow-x-auto overscroll-x-contain lg:flex-col lg:overflow-visible">
       {items.map((item) => {
         const active =
           item.href === "/admin"

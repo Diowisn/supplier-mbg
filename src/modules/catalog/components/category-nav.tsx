@@ -7,11 +7,14 @@ export function CategoryNav({
 }) {
   return (
     <div className="no-print sticky top-[74px] z-30 border-b border-black/[0.06] bg-cream/95 backdrop-blur-xl">
-      <div className="container-page flex items-center gap-3 py-3">
+      <div className="container-page flex min-w-0 items-center gap-3 py-3">
         <span className="hidden shrink-0 text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-soft sm:block">
           Kategori
         </span>
-        <nav className="flex gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav
+          aria-label="Kategori produk"
+          className="flex min-w-0 flex-1 gap-2 overflow-x-auto overscroll-x-contain pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {categories.map((category) => (
             <a
               key={category.id}

@@ -85,7 +85,7 @@ export default async function CategoriesPage({
             </Link>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="max-w-full overflow-x-auto overscroll-x-contain">
             <table className="admin-table w-full min-w-[780px]">
               <thead>
                 <tr>

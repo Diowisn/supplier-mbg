@@ -12,9 +12,9 @@ export function CatalogHeader({ settings }: { settings: Settings }) {
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-black/[0.06] bg-cream/90 backdrop-blur-xl">
-      <div className="container-page flex h-[74px] items-center justify-between gap-4">
+      <div className="container-page flex h-[74px] items-center justify-between gap-2">
         <Link href="/" aria-label={settings.companyName}>
-          <BrandLogo className="w-[165px] sm:w-[192px]" />
+          <BrandLogo className="w-[132px] min-[380px]:w-[150px] sm:w-[192px]" />
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-semibold text-ink-soft lg:flex">

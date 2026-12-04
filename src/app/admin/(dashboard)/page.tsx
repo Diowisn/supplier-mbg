@@ -131,7 +131,7 @@ export default async function AdminDashboardPage() {
             </Link>
           </div>
 
-          <div className="mt-4 overflow-x-auto">
+          <div className="mt-4 max-w-full overflow-x-auto overscroll-x-contain">
             <table className="admin-table w-full min-w-[560px]">
               <thead>
                 <tr>

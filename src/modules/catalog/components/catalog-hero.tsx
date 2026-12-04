@@ -37,7 +37,7 @@ export function CatalogHero({ settings, stats }: CatalogHeroProps) {
             </span>
           </div>
 
-          <h1 className="mt-6 max-w-2xl font-display text-[2.65rem] leading-[1.05] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4.25rem]">
+          <h1 className="mt-6 max-w-2xl font-display text-[clamp(2rem,9vw,2.65rem)] leading-[1.05] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4.25rem]">
             Bahan baku{" "}
             <span className="relative whitespace-nowrap text-brand">
               segar
@@ -123,7 +123,7 @@ export function CatalogHero({ settings, stats }: CatalogHeroProps) {
               </div>
             </div>
 
-            <div className="absolute -left-1 top-10 w-36 overflow-hidden rounded-2xl border-4 border-white shadow-[var(--shadow-card)] sm:w-44">
+            <div className="absolute left-1 top-10 w-32 overflow-hidden rounded-2xl border-4 border-white shadow-[var(--shadow-card)] sm:-left-1 sm:w-44">
               <div className="relative aspect-square">
                 <Image
                   src="/images/categories/sayuran.jpg"
@@ -135,7 +135,7 @@ export function CatalogHero({ settings, stats }: CatalogHeroProps) {
               </div>
             </div>
 
-            <div className="animate-float-soft absolute -right-1 bottom-8 w-40 overflow-hidden rounded-2xl border-4 border-white shadow-[var(--shadow-card)] sm:w-48">
+            <div className="animate-float-soft absolute right-1 bottom-8 w-36 overflow-hidden rounded-2xl border-4 border-white shadow-[var(--shadow-card)] sm:-right-1 sm:w-48">
               <div className="relative aspect-[4/3]">
                 <Image
                   src="/images/categories/ikan.jpg"
