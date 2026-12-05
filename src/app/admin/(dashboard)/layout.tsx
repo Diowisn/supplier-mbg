@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ExternalLink, ShieldCheck } from "lucide-react";
 import { AdminNav } from "@/components/admin/admin-nav";
+import { AdminMobileNav } from "@/components/admin/admin-mobile-nav";
 import { AdminShellHeader } from "@/components/admin/admin-shell-header";
 import { LogoutButton } from "@/components/admin/logout-button";
 import { BrandLogo } from "@/components/brand-logo";
@@ -54,13 +55,12 @@ export default async function AdminLayout({
 
       <div className="min-w-0">
         <AdminShellHeader username={session.username} />
-        <div className="no-print border-b border-black/[0.06] bg-white px-4 py-2.5 lg:hidden">
-          <AdminNav />
-        </div>
-        <main className="mx-auto w-full max-w-[1400px] p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-[1400px] p-4 pb-32 sm:p-6 sm:pb-32 lg:p-8">
           {children}
         </main>
       </div>
+
+      <AdminMobileNav />
     </div>
   );
 }

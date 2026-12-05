@@ -112,9 +112,9 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[1.4fr_0.8fr]">
-        <section className="admin-card">
-          <div className="flex items-center justify-between gap-3">
-            <div>
+        <section className="admin-card min-w-0">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
               <h2 className="text-base font-extrabold text-ink">
                 Produk terbaru
               </h2>
@@ -124,14 +124,47 @@ export default async function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/produk"
-              className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:text-brand-700"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-brand hover:text-brand-700"
             >
               Semua produk
               <ArrowRight className="size-3.5" />
             </Link>
           </div>
 
-          <div className="mt-4 max-w-full overflow-x-auto overscroll-x-contain">
+          <ul className="mt-4 divide-y divide-black/[0.05] sm:hidden">
+            {data.recentProducts.map((product) => (
+              <li key={product.id} className="py-3 first:pt-0 last:pb-0">
+                <div className="flex items-start justify-between gap-2">
+                  <Link
+                    href={`/admin/produk/${product.id}`}
+                    className="text-sm font-bold leading-snug text-ink hover:text-brand"
+                  >
+                    {product.name}
+                  </Link>
+                  <span
+                    className={
+                      product.isActive
+                        ? "badge shrink-0 border-leaf/15 bg-leaf-soft px-2 py-0.5 text-[9px] text-leaf"
+                        : "badge shrink-0 border-black/10 bg-cream-deep px-2 py-0.5 text-[9px] text-ink-soft"
+                    }
+                  >
+                    {product.isActive ? "Aktif" : "Nonaktif"}
+                  </span>
+                </div>
+                <p className="mt-0.5 whitespace-nowrap text-xs font-semibold text-ink">
+                  {formatRupiah(product.price)}
+                  {product.price && product.priceUnit
+                    ? `/${product.priceUnit}`
+                    : ""}
+                </p>
+                <p className="mt-0.5 text-[11px] text-ink-soft">
+                  {product.categoryName} &middot; {formatDate(product.updatedAt)}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-4 hidden max-w-full overflow-x-auto overscroll-x-contain sm:block">
             <table className="admin-table w-full min-w-[560px]">
               <thead>
                 <tr>
