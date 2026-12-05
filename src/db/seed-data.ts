@@ -32,7 +32,7 @@ const terms: Term[] = [
   },
   {
     title: "Sistem Pembayaran",
-    body: "Tempo 7 hari setelah tukar faktur dan dokumen lengkap diterima, melalui transfer bank ke rekening perusahaan.",
+    body: "Tempo H+1 setelah tukar faktur dan dokumen lengkap diterima, melalui transfer bank ke rekening perusahaan.",
   },
   {
     title: "Validitas Harga",
@@ -504,7 +504,7 @@ export const seedSettings = {
   poCutoff: "H-1 pukul 15.00 WIB",
   deliveryWindow: "Setiap hari, 18.00 WIB - selesai",
   paymentTerms:
-    "Tempo 7 hari setelah tukar faktur dan dokumen lengkap diterima",
+    "Tempo H+1 setelah tukar faktur dan dokumen lengkap diterima",
   returnPolicy:
     "Barang yang tidak sesuai spesifikasi dapat ditukar saat serah terima barang.",
   priceValidity:

@@ -92,7 +92,7 @@ export const settings = pgTable("settings", {
     .default("Setiap hari, 18.00 WIB - selesai"),
   paymentTerms: varchar("payment_terms", { length: 240 })
     .notNull()
-    .default("Tempo 7 hari setelah tukar faktur dan dokumen lengkap diterima"),
+    .default("Tempo H+1 setelah tukar faktur dan dokumen lengkap diterima"),
   returnPolicy: text("return_policy")
     .notNull()
     .default(
