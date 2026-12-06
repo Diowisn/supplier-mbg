@@ -112,7 +112,7 @@ export function CatalogHero({ settings, stats }: CatalogHeroProps) {
                 sizes="(max-width: 1024px) 90vw, 45vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#281621]/60 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-white">
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/70">
                   Fresh every day

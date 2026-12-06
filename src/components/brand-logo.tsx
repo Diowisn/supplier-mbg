@@ -37,6 +37,7 @@ export function BrandLogo({
         x="116"
         y="43"
         fill={light ? "#ffffff" : "#281621"}
+        className={light ? undefined : "fill-ink"}
         fontSize="29"
         fontWeight="800"
         letterSpacing="-0.6"
@@ -60,6 +61,7 @@ export function BrandLogo({
           x="119"
           y="96"
           fill={light ? "#ffffff" : "#5F4B57"}
+          className={light ? undefined : "fill-ink-soft"}
           opacity={light ? 0.8 : 0.9}
           fontSize="9.5"
           fontWeight="600"

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function AdminShellHeader({ username }: { username: string }) {
   return (
@@ -13,6 +14,7 @@ export function AdminShellHeader({ username }: { username: string }) {
           <span className="hidden text-xs font-semibold text-ink-soft sm:block">
             {username}
           </span>
+          <ThemeToggle />
           <Link
             href="/"
             target="_blank"

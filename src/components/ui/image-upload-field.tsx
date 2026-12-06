@@ -120,7 +120,7 @@ export function ImageUploadField({
         <div className="flex items-start gap-3">
           <div
             className={cn(
-              "relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/[0.06] bg-white",
+              "relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/[0.06] bg-[#fff]",
               previewClassName,
             )}
           >
@@ -139,7 +139,7 @@ export function ImageUploadField({
               <ImagePlus className="size-7 text-ink-soft/40" />
             )}
             {uploading ? (
-              <div className="absolute inset-0 flex items-center justify-center bg-white/80">
+              <div className="absolute inset-0 flex items-center justify-center bg-[#fff]/80">
                 <LoaderCircle className="size-5 animate-spin text-brand" />
               </div>
             ) : null}

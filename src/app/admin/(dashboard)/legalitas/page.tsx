@@ -104,7 +104,7 @@ function DocumentCard({ document }: { document: LegalDocument }) {
 
   return (
     <article className="rounded-2xl border border-black/[0.06] bg-cream/50 p-3">
-      <div className="aspect-[4/3] overflow-hidden rounded-xl bg-white">
+      <div className="aspect-[4/3] overflow-hidden rounded-xl bg-[#fff]">
         {document.fileUrl && isImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

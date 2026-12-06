@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FileDown, MessageCircle } from "lucide-react";
 import { BrandLogo } from "@/components/brand-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import type { Settings } from "@/db/schema";
 import { whatsappHref } from "@/lib/utils";
 
@@ -33,6 +34,7 @@ export function CatalogHeader({ settings }: { settings: Settings }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle className="size-8 sm:size-9" />
           <Link
             href="/cetak"
             target="_blank"

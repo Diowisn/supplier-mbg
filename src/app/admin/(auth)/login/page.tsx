@@ -28,7 +28,7 @@ export default async function LoginPage() {
           className="object-cover opacity-35"
           sizes="55vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-ink/90 via-ink/65 to-brand-900/70" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#281621]/90 via-[#281621]/65 to-brand-900/70" />
         <div className="relative flex h-full flex-col justify-between p-10 xl:p-14">
           <BrandLogo variant="light" className="w-[220px]" showTagline />
 

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-brand-50: #fff2f9;
   --color-brand-100: #ffe3f2;
@@ -32,6 +34,25 @@
 :root {
   --background: #fffaf7;
   --foreground: #281621;
+}
+
+.dark {
+  --background: #120c12;
+  --foreground: #f6eef3;
+  --color-ink: #f6eef3;
+  --color-ink-soft: #bfa9b8;
+  --color-cream: #171018;
+  --color-cream-deep: #201622;
+  --color-brand-50: #2a1020;
+  --color-brand-100: #3a142b;
+  --color-brand-200: #571c40;
+  --color-brand-300: #7d2359;
+  --color-brand-600: #ff7fc4;
+  --color-brand-700: #ffa3d5;
+  --color-brand-800: #ffc0e2;
+  --color-brand-900: #ffd9ee;
+  --color-leaf: #6fd3a4;
+  --color-leaf-soft: #10281d;
 }
 
 @layer base {
@@ -172,6 +193,101 @@
 
 .animate-fade-up {
   animation: fade-up 0.6s ease-out both;
+}
+
+/* Admin dark theme: unlayered so it wins over utilities */
+.dark .bg-white,
+.dark .surface,
+.dark .btn-secondary,
+.dark .badge,
+.dark .admin-card,
+.dark .admin-input,
+.dark .input {
+  background-color: #1b1219;
+}
+
+.dark .btn-secondary,
+.dark .badge {
+  border-color: rgb(255 255 255 / 0.12);
+}
+
+.dark .btn-secondary:hover {
+  background-color: #2a1020;
+}
+
+.dark .bg-ink,
+.dark .btn-dark {
+  background-color: #281621;
+}
+
+.dark .admin-card,
+.dark .admin-input,
+.dark .input {
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.dark .admin-table th {
+  background-color: #201622;
+}
+
+.dark .admin-table th,
+.dark .admin-table td {
+  border-color: rgb(255 255 255 / 0.07);
+}
+
+.dark .admin-table tbody tr:hover {
+  background-color: rgb(255 255 255 / 0.03);
+}
+
+.dark .bg-amber-50,
+.dark .bg-amber-100 {
+  background-color: #2b2210;
+}
+
+.dark .text-amber-700 {
+  color: #f6cb74;
+}
+
+.dark .bg-sky-50 {
+  background-color: #0d2331;
+}
+
+.dark .border-sky-100 {
+  border-color: #1d3b50;
+}
+
+.dark .text-sky-700 {
+  color: #85c9f2;
+}
+
+.dark .text-sky-800 {
+  color: #a6dcf8;
+}
+
+.dark .bg-red-50 {
+  background-color: #33141b;
+}
+
+.dark .border-red-200 {
+  border-color: #5b2331;
+}
+
+.dark .text-red-600 {
+  color: #ff8b9c;
+}
+
+.dark .text-red-700 {
+  color: #ff9fae;
+}
+
+.dark [class*="border-black/"] {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+.dark .bg-white\/90,
+.dark .bg-white\/70,
+.dark .bg-white\/50 {
+  background-color: rgb(27 18 25 / 0.7);
 }
 
 @media print {
