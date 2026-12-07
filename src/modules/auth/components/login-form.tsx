@@ -1,10 +1,11 @@
 "use client";
 
 import { useActionState } from "react";
-import { AlertCircle, LockKeyhole, UserRound } from "lucide-react";
+import { LockKeyhole, UserRound } from "lucide-react";
 import { initialActionState } from "@/lib/action-state";
 import { loginAction } from "../auth.actions";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { Toast } from "@/components/ui/toast";
 
 export function LoginForm() {
   const [state, formAction] = useActionState(loginAction, initialActionState);
@@ -12,10 +13,7 @@ export function LoginForm() {
   return (
     <form action={formAction} className="space-y-4">
       {state.status === "error" ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-700">
-          <AlertCircle className="mt-0.5 size-4 shrink-0" />
-          <span>{state.message}</span>
-        </div>
+        <Toast key={state.message} type="error" message={state.message ?? "Terjadi kesalahan."} />
       ) : null}
 
       <div>

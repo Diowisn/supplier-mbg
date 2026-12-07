@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { CheckCircle2, TriangleAlert, X } from "lucide-react";
+import { Toast } from "@/components/ui/toast";
 
 const MESSAGES: Record<
   string,
@@ -27,51 +26,14 @@ function clearStatusParam() {
 
 export function StatusBanner({ status }: { status?: string }) {
   const item = status ? MESSAGES[status] : undefined;
-  const [dismissed, setDismissed] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!item || !status) return;
-
-    const timer = setTimeout(() => {
-      setDismissed(status);
-      clearStatusParam();
-    }, 6000);
-
-    return () => clearTimeout(timer);
-  }, [item, status]);
-
-  if (!item || dismissed === status) return null;
-
-  function dismiss() {
-    if (status) setDismissed(status);
-    clearStatusParam();
-  }
-
-  const success = item.type === "success";
+  if (!item) return null;
 
   return (
-    <div
-      role="status"
-      className={
-        success
-          ? "animate-fade-up mb-5 flex items-start gap-3 rounded-2xl border border-leaf/20 bg-leaf-soft px-4 py-3 text-sm text-leaf"
-          : "animate-fade-up mb-5 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
-      }
-    >
-      {success ? (
-        <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-      ) : (
-        <TriangleAlert className="mt-0.5 size-4 shrink-0" />
-      )}
-      <span className="flex-1 font-medium">{item.message}</span>
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label="Tutup notifikasi"
-        className="rounded-md p-0.5 opacity-70 transition hover:opacity-100"
-      >
-        <X className="size-3.5" />
-      </button>
-    </div>
+    <Toast
+      key={status}
+      type={item.type}
+      message={item.message}
+      onClose={clearStatusParam}
+    />
   );
 }

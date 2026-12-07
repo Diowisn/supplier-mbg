@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import {
-  AlertCircle,
-  CheckCircle2,
   ExternalLink,
   Info,
   Save,
 } from "lucide-react";
 import { ImageUploadField } from "@/components/ui/image-upload-field";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { Toast } from "@/components/ui/toast";
 import { initialActionState } from "@/lib/action-state";
 import type { Settings } from "@/db/schema";
 import { saveSettingsAction } from "../settings.actions";
@@ -25,16 +24,10 @@ export function SettingsForm({ settings }: { settings: Settings }) {
   return (
     <form action={formAction} className="space-y-5">
       {state.status === "error" ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          <AlertCircle className="mt-0.5 size-4 shrink-0" />
-          <span>{state.message}</span>
-        </div>
+        <Toast key={state.message} type="error" message={state.message ?? "Terjadi kesalahan."} />
       ) : null}
       {state.status === "success" ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-leaf/20 bg-leaf-soft px-4 py-3 text-sm text-leaf">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
-          <span>{state.message}</span>
-        </div>
+        <Toast key={state.message} type="success" message={state.message ?? "Terjadi kesalahan."} />
       ) : null}
 
       <div className="grid gap-5 xl:grid-cols-[1.3fr_0.7fr]">

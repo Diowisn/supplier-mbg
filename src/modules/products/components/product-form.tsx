@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { AlertCircle, ArrowLeft, Info } from "lucide-react";
+import { ArrowLeft, Info } from "lucide-react";
 import { ImageUploadField } from "@/components/ui/image-upload-field";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { Toast } from "@/components/ui/toast";
 import { initialActionState } from "@/lib/action-state";
 import type { Product } from "@/db/schema";
 import type { CategoryWithCount } from "@/modules/categories/category.repository";
@@ -31,10 +32,7 @@ export function ProductForm({
       {product ? <input type="hidden" name="id" value={product.id} /> : null}
 
       {state.status === "error" ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          <AlertCircle className="mt-0.5 size-4 shrink-0" />
-          <span>{state.message}</span>
-        </div>
+        <Toast key={state.message} type="error" message={state.message ?? "Terjadi kesalahan."} />
       ) : null}
 
       <div className="grid gap-5 xl:grid-cols-[1.4fr_0.6fr]">

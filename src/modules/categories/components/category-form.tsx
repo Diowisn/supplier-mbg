@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { AlertCircle, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { ImageUploadField } from "@/components/ui/image-upload-field";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { Toast } from "@/components/ui/toast";
 import { initialActionState } from "@/lib/action-state";
 import type { Category } from "@/db/schema";
 import { saveCategoryAction } from "../category.actions";
@@ -20,10 +21,7 @@ export function CategoryForm({ category }: { category?: Category | null }) {
       {category ? <input type="hidden" name="id" value={category.id} /> : null}
 
       {state.status === "error" ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-          <AlertCircle className="mt-0.5 size-4 shrink-0" />
-          <span>{state.message}</span>
-        </div>
+        <Toast key={state.message} type="error" message={state.message ?? "Terjadi kesalahan."} />
       ) : null}
 
       <div className="grid gap-5 xl:grid-cols-[1.35fr_0.65fr]">
